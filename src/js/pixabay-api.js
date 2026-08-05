@@ -9,7 +9,7 @@ async function getImagesByQuery(query, page = 1) {
       image_type: 'photo',
       page,
       orientation: 'horizontal',
-      safesearch: 'true',
+      safesearch: true,
       per_page: 15,
       webformatHeight: 300,
     },
