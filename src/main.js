@@ -75,23 +75,24 @@ function loadMoreImages(event) {
   getImagesByQuery(currentQuery, page)
     .then(data => {
       createGallery(data.hits);
-      if (Math.ceil(data.totalHits / 15) === page) {
+      const totalPages = Math.ceil(data.totalHits / 15);
+
+      if (page >= totalPages) {
         hideLoadMoreButton();
-        iziToast.error({
+        iziToast.info({
           message: "We're sorry, but you've reached the end of search results.",
           position: 'topRight',
-          color: '#e9443f',
-          titleColor: '#fff',
-          messageColor: '#fff',
         });
-        return;
       }
+
       const card = document.querySelector('.gallery-item');
-      const height = card.getBoundingClientRect().height;
-      window.scrollBy({
-        top: height * 2,
-        behavior: 'smooth',
-      });
+      if (card) {
+        const height = card.getBoundingClientRect().height;
+        window.scrollBy({
+          top: height * 2,
+          behavior: 'smooth',
+        });
+      }
     })
 
     .catch(error => {
