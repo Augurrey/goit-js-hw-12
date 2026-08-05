@@ -29,7 +29,7 @@ function takeQuery(event) {
   if (!query) {
     return;
   }
-  page = 32;
+  page = 1;
   currentQuery = query;
   showLoader();
 
